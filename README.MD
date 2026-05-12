@@ -390,19 +390,91 @@ aws-vpc-networking-lab/
 
 ---
 
-# 📸 Suggested Screenshots
+# Screenshots
 
-Add screenshots for:
+---
 
-- VPC Creation
-- Subnet Creation
-- Internet Gateway
-- Route Tables
-- EC2 Launch
-- Security Groups
-- Apache Output
-- Ping Communication
+## 1. VPC Created
 
+![VPC Created](screenshots/01-vpc-created.png)
+
+---
+
+## 2. VPC Configuration
+
+![VPC Configuration](screenshots/02-vpc-configuration.png)
+
+---
+
+## 3. Public Subnet Created
+
+![Public Subnet](screenshots/03-public-subnet-created.png)
+
+---
+
+## 4. Private Subnet Created
+
+![Private Subnet](screenshots/04-private-subnet-created.png)
+
+---
+
+## 5. Internet Gateway Attached
+
+![Internet Gateway](screenshots/05-internet-gateway.png)
+
+---
+
+## 6. Public Route Table
+
+![Public Route Table](screenshots/06-public-route-table.png)
+
+---
+
+## 7. Private Route Table
+
+![Private Route Table](screenshots/07-private-route-table.png)
+
+---
+
+## 8. Frontend EC2 Instance
+
+![Frontend EC2](screenshots/08-frontend-ec2.png)
+
+---
+
+## 9. Backend EC2 Instance
+
+![Backend EC2](screenshots/09-backend-ec2.png)
+
+---
+
+## 10. Frontend to Backend Connectivity Test
+
+![Connectivity Test 1](screenshots/10-private-connectivity-test-1.png)
+
+---
+
+## 11. Backend to Frontend Connectivity Test
+
+![Connectivity Test 2](screenshots/11-private-connectivity-test-2.png)
+
+---
+
+## 12. Network Interface Validation
+
+![Network Validation](screenshots/12-network-interface-validation.png)
+
+---
+
+## 13. Frontend Security Group Rules
+
+![Frontend Security Group](screenshots/13-frontend-security-group.png)
+
+---
+
+## 14. Backend Security Group Rules
+
+![Backend Security Group](screenshots/14-backend-security-group.png)
 ---
 
 # 🎯 Key Learning Outcomes
