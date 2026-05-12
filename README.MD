@@ -22,8 +22,8 @@ This project helped build a strong understanding of AWS networking fundamentals 
 # 🏗️ Architecture
 
 ```text
-        AWS Cloud (us-east-2)
-
+                      AWS Cloud (us-east-2)
+                               |
                     +------------------------+
                     |       Custom VPC       |
                     |     192.168.0.0/20     |
