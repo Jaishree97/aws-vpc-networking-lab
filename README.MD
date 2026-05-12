@@ -22,29 +22,37 @@ This project helped build a strong understanding of AWS networking fundamentals 
 # 🏗️ Architecture
 
 ```text
-                         Internet
-                             │
-                     Internet Gateway
-                             │
-                  Public Route Table
-                             │
-          ┌────────────────────────────┐
-          │        Public Subnet       │
-          │      192.168.14.0/26       │
-          │                            │
-          │      frontend-server       │
-          │        (Public EC2)        │
-          └────────────────────────────┘
-                             │
-                     Internal Routing
-                             │
-          ┌────────────────────────────┐
-          │       Private Subnet       │
-          │     192.168.14.64/26       │
-          │                            │
-          │      backend-server        │
-          │       (Private EC2)        │
-          └────────────────────────────┘
+        AWS Cloud (us-east-2)
+
+                    +------------------------+
+                    |       Custom VPC       |
+                    |     192.168.0.0/20     |
+                    +------------------------+
+                               |
+        -------------------------------------------------
+        |                                               |
+        |                                               |
++----------------------+                  +----------------------+
+|    Public Subnet     |                  |    Private Subnet    |
+|   192.168.14.0/26    |                  |   192.168.14.64/26   |
+|      us-east-2a      |                  |      us-east-2b      |
++----------------------+                  +----------------------+
+        |                                               |
+        |                                               |
++----------------------+                  +----------------------+
+|  Frontend EC2 Server | <--------------> | Backend EC2 Server   |
+|    Public Access     |   Private Ping   |   Private Access     |
+|    SSH + HTTP        |   Communication  |      Internal Only   |
++----------------------+                  +----------------------+
+        |
+        |
++----------------------+
+|  Internet Gateway    |
+|        (IGW)         |
++----------------------+
+        |
+        |
+     Internet
 ```
 
 ---
