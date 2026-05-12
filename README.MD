@@ -1,0 +1,435 @@
+# AWS VPC Networking Lab with Public & Private EC2 Communication
+
+## 📌 Project Overview
+
+This project demonstrates the implementation of a custom AWS networking infrastructure using Amazon VPC.  
+The lab includes:
+
+- Custom VPC creation
+- Public and Private subnet configuration
+- Internet Gateway setup
+- Route Table configuration
+- Public & Private EC2 deployment
+- Private communication between EC2 instances
+- Security Group configuration
+- Apache Web Server setup
+- Linux networking and troubleshooting
+
+This project helped build a strong understanding of AWS networking fundamentals and real-world cloud infrastructure design.
+
+---
+
+# 🏗️ Architecture
+
+```text
+                         Internet
+                             │
+                     Internet Gateway
+                             │
+                  Public Route Table
+                             │
+          ┌────────────────────────────┐
+          │        Public Subnet       │
+          │      192.168.14.0/26       │
+          │                            │
+          │      frontend-server       │
+          │        (Public EC2)        │
+          └────────────────────────────┘
+                             │
+                     Internal Routing
+                             │
+          ┌────────────────────────────┐
+          │       Private Subnet       │
+          │     192.168.14.64/26       │
+          │                            │
+          │      backend-server        │
+          │       (Private EC2)        │
+          └────────────────────────────┘
+```
+
+---
+
+# 🌍 AWS Region
+
+```bash
+us-east-2 (Ohio)
+```
+
+---
+
+# 🛠️ AWS Services Used
+
+| Service | Purpose |
+|---|---|
+| Amazon VPC | Create isolated network |
+| EC2 | Launch virtual servers |
+| Internet Gateway | Internet access |
+| Route Tables | Network routing |
+| Security Groups | Traffic filtering |
+| Apache HTTP Server | Web hosting |
+| PuTTY | SSH connectivity |
+
+---
+
+# 🚀 Lab Implementation Steps
+
+## Step 1: Create Custom VPC
+
+Created a custom VPC with the following configuration:
+
+| Configuration | Value |
+|---|---|
+| VPC Name | my-vpc-01 |
+| CIDR Block | 192.168.0.0/20 |
+| Tenancy | Default |
+
+### CIDR Information
+
+```text
+192.168.0.0/20
+```
+
+- Total IPs: 4096
+- IP Range:
+  ```text
+  192.168.0.0 → 192.168.15.255
+  ```
+
+---
+
+## Step 2: Create Public & Private Subnets
+
+### Public Subnet
+
+| Configuration | Value |
+|---|---|
+| Subnet Name | public-subnet |
+| Availability Zone | us-east-2a |
+| CIDR Block | 192.168.14.0/26 |
+
+### Private Subnet
+
+| Configuration | Value |
+|---|---|
+| Subnet Name | private-subnet |
+| Availability Zone | us-east-2b |
+| CIDR Block | 192.168.14.64/26 |
+
+### Subnet Details
+
+| Subnet | Total IPs | Usable IPs |
+|---|---|---|
+| Public Subnet | 64 | 59 |
+| Private Subnet | 64 | 59 |
+
+---
+
+## Step 3: Create and Attach Internet Gateway
+
+Created:
+
+```bash
+my-igw
+```
+
+Attached Internet Gateway to:
+
+```bash
+my-vpc-01
+```
+
+Purpose:
+- Enables internet communication for resources inside public subnet.
+
+---
+
+## Step 4: Configure Route Tables
+
+### Public Route Table
+
+Created:
+
+```bash
+public-route-table
+```
+
+Added Route:
+
+| Destination | Target |
+|---|---|
+| 0.0.0.0/0 | Internet Gateway |
+
+Associated with:
+```bash
+public-subnet
+```
+
+---
+
+### Private Route Table
+
+Created:
+
+```bash
+private-route-table
+```
+
+Associated with:
+```bash
+private-subnet
+```
+
+No internet route added.
+
+Purpose:
+- Keeps backend resources isolated from public internet.
+
+---
+
+## Step 5: Launch Frontend EC2 Instance
+
+| Configuration | Value |
+|---|---|
+| Instance Name | frontend-server |
+| AMI | RedHat |
+| VPC | my-vpc-01 |
+| Subnet | public-subnet |
+| Public IP | Enabled |
+
+### Security Group Rules
+
+Allowed:
+- SSH
+- HTTP
+- ICMP
+
+---
+
+## Step 6: Launch Backend EC2 Instance
+
+| Configuration | Value |
+|---|---|
+| Instance Name | backend-server |
+| AMI | RedHat |
+| VPC | my-vpc-01 |
+| Subnet | private-subnet |
+
+### Security Group Rules
+
+Allowed:
+- SSH
+- HTTP
+- ICMP
+
+---
+
+## Step 7: SSH Connectivity using PuTTY
+
+Converted:
+
+```bash
+.pem → .ppk
+```
+
+using:
+
+```bash
+PuTTYgen
+```
+
+Connected to:
+- frontend-server
+- backend-server
+
+using SSH authentication.
+
+---
+
+## Step 8: Configure Hostnames
+
+### Frontend Server
+
+```bash
+hostnamectl set-hostname frontend
+```
+
+### Backend Server
+
+```bash
+hostnamectl set-hostname backend
+```
+
+---
+
+## Step 9: Test Internal Communication
+
+Performed connectivity testing using:
+
+```bash
+ping <private-ip>
+```
+
+Enabled:
+```bash
+ICMP IPv4
+```
+
+inside Security Groups for successful communication.
+
+---
+
+## Step 10: Linux Networking Commands
+
+### Check Internet Connectivity
+
+```bash
+ping 8.8.8.8
+```
+
+### Check IP Address
+
+```bash
+ip a
+```
+
+### Check Hosts File
+
+```bash
+cat /etc/hosts
+```
+
+### Edit Hosts File
+
+```bash
+vi /etc/hosts
+```
+
+Added custom host entries:
+
+```text
+127.0.0.34 jaishree
+127.0.0.35 vicky
+```
+
+---
+
+## Step 11: Install Apache Web Server
+
+### Install Apache
+
+```bash
+yum install httpd -y
+```
+
+### Enable Apache
+
+```bash
+systemctl enable --now httpd
+```
+
+### Verify Apache
+
+```bash
+systemctl status httpd
+```
+
+### Create Custom Web Page
+
+```bash
+echo "Jaishree Chaure" > /var/www/html/index.html
+```
+
+### Verify Output
+
+```bash
+curl localhost
+```
+
+---
+
+# 🔐 Security Concepts Learned
+
+- Public vs Private Subnets
+- Internet Gateway
+- Route Tables
+- Security Groups
+- ICMP Protocol
+- SSH Communication
+- Internal VPC Communication
+
+---
+
+# 📂 Suggested Repository Structure
+
+```text
+aws-vpc-networking-lab/
+│
+├── README.md
+├── screenshots/
+│   ├── vpc-creation.png
+│   ├── subnet-creation.png
+│   ├── route-table.png
+│   ├── internet-gateway.png
+│   ├── ec2-launch.png
+│   └── apache-output.png
+│
+├── architecture/
+│   └── architecture-diagram.png
+│
+└── commands/
+    └── linux-commands.md
+```
+
+---
+
+# 📸 Suggested Screenshots
+
+Add screenshots for:
+
+- VPC Creation
+- Subnet Creation
+- Internet Gateway
+- Route Tables
+- EC2 Launch
+- Security Groups
+- Apache Output
+- Ping Communication
+
+---
+
+# 🎯 Key Learning Outcomes
+
+After completing this project, I learned:
+
+- AWS VPC networking fundamentals
+- CIDR calculations and subnetting
+- Public vs Private architecture
+- Route Table configuration
+- Internet Gateway setup
+- EC2 deployment
+- Security Group configuration
+- Linux networking basics
+- Apache web server setup
+- Internal server communication
+
+---
+
+# ✅ Project Outcome
+
+Successfully implemented:
+
+- Custom AWS VPC
+- Public & Private Subnets
+- Internet Gateway
+- Route Tables
+- Public EC2 Instance
+- Private EC2 Instance
+- Private SSH Communication
+- Apache Web Server
+- Linux Networking
+
+---
+
+# 👩‍💻 Author
+
+**Jaishree Chaure**
